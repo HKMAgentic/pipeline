@@ -16,6 +16,13 @@ Mini CRM de prospection mono-utilisateur. Les intentions produit, les contrainte
 - Écran : `presentation/contacts/` (sections `agenda-sections.tsx`, texte du bandeau `agenda-summary.ts`, formulaire, liste, carte, tampon `date-stamp.tsx`, texte du tampon `follow-up-view.ts`, formulaire de relance `follow-up-form.tsx`, contrôles d’étape `stage-controls.tsx`, panneau « Relancer » `record-follow-up.tsx`, panneaux « Modifier » `edit-contact.tsx` et « Supprimer » `delete-contact.tsx`, actions de carte regroupées dans `card-actions.ts`, fausses actions pour les tests `fake-actions.ts`). Branchement dépôt → service dans `app/contacts-actions.ts`, seule exception à la règle « app n’importe pas @/data ».
 - `page.tsx` lit l’agenda (`loadAgenda`) dans des `<Suspense>` après `connection()` (exigé par `cacheComponents`), une seule fois par requête grâce à `cache` de React ; les actions appellent `refresh()` de `next/cache`.
 
+## Issues et PR
+
+- Chaque lot de `lots.md` a son issue GitHub, intitulée « Lot N · <titre du lot> ».
+- La description de la PR d'un lot contient `Closes #N`, N étant le numéro de l'issue du lot : GitHub ferme l'issue quand la PR est fusionnée dans `main`.
+- Une PR qui livre plusieurs lots contient une ligne `Closes #N` par lot.
+- On ne ferme pas une issue à la main sans preuve (PR fusionnée) ou demande explicite.
+
 ## Commandes (pnpm uniquement)
 
 - `pnpm dev` : serveur de dev Turbopack sur http://localhost:3000
