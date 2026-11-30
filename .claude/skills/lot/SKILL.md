@@ -56,8 +56,10 @@ L'utilisateur n'est pas développeur : chaque étape se termine par une phrase s
 ## 6. Ouvrir la PR
 - Pousse `dev` (`git push origin dev`) : c'est nécessaire pour la PR, et c'est autorisé par ce skill.
 - Si une PR de `dev` vers `main` est déjà ouverte (`gh pr list --head dev`), ne pas en créer une autre : le push la met à jour, donne son lien.
+- Trouve l'issue du lot : `gh issue list --search "Lot $ARGUMENTS in:title" --state open`. Le corps de la PR commence par `Closes #N` (N = numéro de cette issue) : GitHub fermera l'issue à la fusion. Pas d'issue trouvée : signale-le, ne l'invente pas.
+- Si une PR est déjà ouverte, ajoute `Closes #N` à sa description (`gh pr edit <numéro> --body-file <fichier>`).
 - Sinon : `gh pr create --base main --head dev --title "<titre du commit>" --body-file <fichier>`.
-- Corps de la PR : les critères cochés, le test de chaque critère, la sortie rouge puis la sortie verte de `pnpm test`, la vérification navigateur, les limites connues. Terminer par la ligne d'attribution Claude Code.
+- Corps de la PR : `Closes #N` en première ligne, puis les critères cochés, le test de chaque critère, la sortie rouge puis la sortie verte de `pnpm test`, la vérification navigateur, les limites connues. Terminer par la ligne d'attribution Claude Code.
 - Donne le lien de la PR et explique en une phrase comment fusionner (bouton vert « Merge pull request »).
 
 ## Preuves à montrer à la fin
