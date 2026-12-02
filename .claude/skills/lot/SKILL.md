@@ -52,6 +52,7 @@ L'utilisateur n'est pas développeur : chaque étape se termine par une phrase s
 
 ## 5. Commiter
 - Un seul commit pour le lot : `feat(lot-$ARGUMENTS): <titre du lot>`, avec le plan, le code, les tests et `lots.md` coché.
+- Le message suit le skill `git-conventional` : titre du lot en minuscule au début, sans point final (« Noter une relance faite » → `feat(lot-5): noter une relance faite`).
 - En PowerShell 5.1, ne pas passer le message par `-F -` : l'écrire dans un fichier du scratchpad, puis `git commit -F <fichier>`.
 - Jamais `pipeline.db` ni `.env*` dans le commit (vérifier `git status` avant).
 
