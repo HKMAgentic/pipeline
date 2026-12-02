@@ -22,7 +22,9 @@ L'utilisateur n'est pas développeur : chaque étape se termine par une phrase s
 - Pour chaque critère d'acceptation : le ou les tests qui le prouvent, et la couche testée.
 - Si un critère est flou ou impossible à tester automatiquement, signale-le et dis comment il sera vérifié (navigateur).
 - Les décisions à prendre (choix technique, conflit avec une règle, périmètre de l'écran) : une recommandation pour chacune.
-- Écris le plan dans `doc/plan/plan-lot-$ARGUMENTS.md` (statut « en attente de validation »).
+- Avant de recommander un choix, lis les ADR de `docs/decisions/` (skill `decision-context`).
+- Écris le plan dans `docs/plan/plan-lot-$ARGUMENTS.md` (statut « en attente de validation »).
+- Une décision structurante validée avec le plan, avec des options écartées : propose son ADR dans `docs/decisions/` (skill `decision-context`).
 - **STOP** : attends la validation du plan et des critères avant d'écrire du code.
 
 ## 3. Exécuter en TDD
