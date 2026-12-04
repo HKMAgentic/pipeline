@@ -3,6 +3,7 @@ import { cache, Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AgendaSections } from "@/presentation/contacts/agenda-sections";
+import { AgendaSkeleton, SummarySkeleton } from "@/presentation/contacts/agenda-skeleton";
 import { agendaSummary } from "@/presentation/contacts/agenda-summary";
 import { ContactForm } from "@/presentation/contacts/contact-form";
 import { ThemeToggle } from "@/presentation/theme-toggle";
@@ -50,11 +51,11 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
           <div>
             <h1 className="text-4xl font-bold tracking-wide uppercase sm:text-5xl">Pipeline</h1>
-            <p className="text-sidebar-foreground/80 mt-1 text-sm" aria-live="polite">
-              <Suspense fallback="Chargement des relances…">
+            <div className="text-sidebar-foreground/80 mt-1 min-h-5 text-sm" aria-live="polite">
+              <Suspense fallback={<SummarySkeleton />}>
                 <Summary />
               </Suspense>
-            </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <a
@@ -72,7 +73,7 @@ export default function Home() {
       </header>
 
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-        <Suspense fallback={<p className="text-muted-foreground text-sm">Chargement des contacts…</p>}>
+        <Suspense fallback={<AgendaSkeleton />}>
           <Sections />
         </Suspense>
         <aside className="lg:sticky lg:top-6">
