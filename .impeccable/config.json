@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "source sans 3",
+        "createdAt": "2026-12-04T17:13:43.911Z",
+        "reason": "CLAUDE.md: design-options.html compare les 3 directions étudiées, polices des directions non retenues voulues"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "overpass",
+        "createdAt": "2026-12-04T17:13:44.223Z",
+        "reason": "CLAUDE.md: design-options.html compare les 3 directions étudiées, polices des directions non retenues voulues"
+      }
+    ]
+  }
+}
