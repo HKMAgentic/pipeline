@@ -1,0 +1,2 @@
+# Fichiers ignorés par git à recopier dans chaque worktree créé par Claude Code.
+.env.local
