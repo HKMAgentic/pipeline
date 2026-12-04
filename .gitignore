@@ -46,3 +46,6 @@ next-env.d.ts
 # Claude Code : réglages personnels
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Playwright MCP : captures et journaux du navigateur
+.playwright-mcp/
