@@ -4,14 +4,15 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { FollowUpError } from "@/services/contacts";
+import type { SetFollowUpError } from "@/services/contacts";
 
-export type FollowUpFormState = { error: FollowUpError | null };
+export type FollowUpFormState = { error: SetFollowUpError | null };
 
 export type FollowUpAction = (state: FollowUpFormState, formData: FormData) => Promise<FollowUpFormState>;
 
-export const FOLLOW_UP_ERROR_MESSAGES: Record<FollowUpError, string> = {
+export const FOLLOW_UP_ERROR_MESSAGES: Record<SetFollowUpError, string> = {
   invalid_date: "Cette date n’existe pas. Choisissez un jour du calendrier.",
+  not_found: "Ce contact n’existe plus. Rechargez la page.",
 };
 
 type FollowUpFormProps = {
