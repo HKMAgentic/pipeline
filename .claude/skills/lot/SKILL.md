@@ -22,7 +22,9 @@ L'utilisateur n'est pas développeur : chaque étape se termine par une phrase s
 - Pour chaque critère d'acceptation : le ou les tests qui le prouvent, et la couche testée.
 - Si un critère est flou ou impossible à tester automatiquement, signale-le et dis comment il sera vérifié (navigateur).
 - Les décisions à prendre (choix technique, conflit avec une règle, périmètre de l'écran) : une recommandation pour chacune.
-- Écris le plan dans `doc/plan/plan-lot-$ARGUMENTS.md` (statut « en attente de validation »).
+- Avant de recommander un choix, lis les ADR de `docs/decisions/` (skill `decision-context`).
+- Écris le plan dans `docs/plan/plan-lot-$ARGUMENTS.md` (statut « en attente de validation »).
+- Une décision structurante validée avec le plan, avec des options écartées : propose son ADR dans `docs/decisions/` (skill `decision-context`).
 - **STOP** : attends la validation du plan et des critères avant d'écrire du code.
 
 ## 3. Exécuter en TDD
@@ -50,6 +52,7 @@ L'utilisateur n'est pas développeur : chaque étape se termine par une phrase s
 
 ## 5. Commiter
 - Un seul commit pour le lot : `feat(lot-$ARGUMENTS): <titre du lot>`, avec le plan, le code, les tests et `lots.md` coché.
+- Le message suit le skill `git-conventional` : titre du lot en minuscule au début, sans point final (« Noter une relance faite » → `feat(lot-5): noter une relance faite`).
 - En PowerShell 5.1, ne pas passer le message par `-F -` : l'écrire dans un fichier du scratchpad, puis `git commit -F <fichier>`.
 - Jamais `pipeline.db` ni `.env*` dans le commit (vérifier `git status` avant).
 

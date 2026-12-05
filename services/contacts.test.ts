@@ -136,6 +136,15 @@ describe("changer la date de relance", () => {
     expect(result).toEqual({ ok: false, error: "invalid_date" });
     expect(updates).toEqual([]);
   });
+
+  it("signale un contact disparu sans rien enregistrer", async () => {
+    const { repository, updates } = fakeRepository([]);
+
+    const result = await setFollowUp(repository, "absent", "2026-12-01");
+
+    expect(result).toEqual({ ok: false, error: "not_found" });
+    expect(updates).toEqual([]);
+  });
 });
 
 describe("lister les contacts", () => {

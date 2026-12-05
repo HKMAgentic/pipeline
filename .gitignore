@@ -42,3 +42,11 @@ next-env.d.ts
 
 # base locale (libSQL)
 /pipeline.db*
+
+# Claude Code : réglages personnels
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Playwright MCP : captures et journaux du navigateur
+.playwright-mcp/

@@ -19,7 +19,8 @@ export type FollowUpError = "invalid_date";
 export type AddContactError = "name_required" | FollowUpError;
 
 export type AddContactResult = { ok: true; id: string } | { ok: false; error: AddContactError };
-export type SetFollowUpResult = { ok: true } | { ok: false; error: FollowUpError };
+export type SetFollowUpError = FollowUpError | "not_found";
+export type SetFollowUpResult = { ok: true } | { ok: false; error: SetFollowUpError };
 
 // Champ vide : pas de relance. Sinon, le jour doit exister.
 function readFollowUpDate(text = ""): { ok: true; date: string | null } | { ok: false; error: FollowUpError } {
@@ -92,6 +93,9 @@ export async function setFollowUp(repository: ContactRepository, id: string, dat
   const followUp = readFollowUpDate(date);
   if (!followUp.ok) {
     return followUp;
+  }
+  if (!(await repository.get(id))) {
+    return { ok: false, error: "not_found" };
   }
   await repository.update(id, { followUpDate: followUp.date });
   return { ok: true };
